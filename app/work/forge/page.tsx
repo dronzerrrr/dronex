@@ -1,112 +1,122 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Activity,
   ArrowUpRight,
   Check,
-  Clock,
+  Clock3,
   MapPin,
-  Phone,
+  ShieldCheck,
 } from "lucide-react";
 
 const programs = [
   {
+    number: "01",
     name: "Strength",
-    detail: "Build power, control and long-term performance.",
+    description:
+      "Build power, control and long-term performance through structured programming.",
   },
   {
+    number: "02",
     name: "Conditioning",
-    detail: "Improve endurance, movement and athletic capacity.",
+    description:
+      "Improve endurance, movement and athletic capacity with focused sessions.",
   },
   {
+    number: "03",
     name: "Performance",
-    detail: "Structured training for serious goals and serious progress.",
+    description:
+      "A structured path for people training toward serious goals.",
   },
 ];
 
 const benefits = [
   "Coach-led programming",
-  "Personal training options",
   "Modern training environment",
   "Flexible membership plans",
+  "Progress-focused experience",
 ];
 
 const fadeUp = {
-  initial: { opacity: 0, y: 28 },
+  initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
+  viewport: { once: true, amount: 0.18 },
 };
 
 export default function ForgePage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#111111] text-white">
-      {/* Navbar */}
-      <header className="fixed inset-x-0 top-0 z-50">
-        <div className="mx-auto mt-4 flex max-w-6xl items-center justify-between rounded-full border border-white/10 bg-[#111111]/80 px-5 py-3 backdrop-blur-xl">
+    <main className="min-h-screen overflow-hidden bg-[#101010] text-white">
+      {/* Navigation */}
+      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-[#101010]/80 px-5 py-3 backdrop-blur-xl">
           <a
             href="/work/forge"
-            className="text-sm font-black tracking-[0.22em]"
+            className="text-xs font-black uppercase tracking-[0.3em]"
           >
             FORGE
           </a>
 
-          <nav className="hidden items-center gap-8 text-sm text-white/45 md:flex">
+          <nav className="hidden items-center gap-8 text-xs uppercase tracking-[0.16em] text-white/40 md:flex">
             <a href="#training" className="hover:text-white">
               Training
             </a>
             <a href="#programs" className="hover:text-white">
               Programs
             </a>
-            <a href="#visit" className="hover:text-white">
-              Visit
+            <a href="#join" className="hover:text-white">
+              Join
             </a>
           </nav>
 
           <a
             href="#join"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-[#111111]"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-black"
           >
             Join FORGE
-            <ArrowUpRight size={15} />
+            <ArrowUpRight size={14} />
           </a>
         </div>
       </header>
 
       {/* Hero */}
-      <section className="relative flex min-h-screen items-center px-6 pb-20 pt-32">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,rgba(255,255,255,.16),transparent_30%)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.04)_1px,transparent_1px)] [background-size:72px_72px]" />
+      <section className="relative px-6 pb-20 pt-36 sm:pt-40">
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_28%,rgba(255,130,55,.13),transparent_22%)]" />
+          <div className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(to_right,rgba(255,255,255,.25)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.25)_1px,transparent_1px)] [background-size:70px_70px]" />
         </div>
 
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="relative mx-auto grid min-h-[calc(100vh-8rem)] max-w-7xl items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.75 }}
           >
-            <p className="text-xs uppercase tracking-[0.35em] text-white/35">
-              A DRONEX concept
-            </p>
+            <div className="flex items-center gap-3">
+              <span className="h-px w-8 bg-white/20" />
+              <span className="text-[10px] uppercase tracking-[0.3em] text-white/35">
+                DRONEX concept
+              </span>
+            </div>
 
-            <h1 className="mt-7 max-w-3xl text-6xl font-black uppercase leading-[0.84] tracking-[-0.055em] sm:text-7xl lg:text-8xl">
+            <h1 className="mt-7 text-[4rem] font-black uppercase leading-[0.84] tracking-[-0.06em] sm:text-6xl lg:text-[6.6rem]">
               Train
               <br />
               harder.
               <br />
-              <span className="text-white/30">Live stronger.</span>
+              <span className="text-white/25">Live stronger.</span>
             </h1>
 
-            <p className="mt-8 max-w-xl text-base leading-7 text-white/45 sm:text-lg">
+            <p className="mt-8 max-w-xl text-base leading-8 text-white/45">
               FORGE is a modern fitness concept built around structured
-              training, focused coaching and a community that keeps you moving.
+              training, focused coaching and consistency.
             </p>
 
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#join"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#111111] transition hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition hover:-translate-y-0.5"
               >
                 Start training
                 <ArrowUpRight size={16} />
@@ -114,89 +124,90 @@ export default function ForgePage() {
 
               <a
                 href="#programs"
-                className="rounded-full border border-white/15 px-6 py-3.5 text-sm text-white/80"
+                className="rounded-full border border-white/15 px-6 py-3.5 text-sm text-white/75"
               >
-                Explore programs
+                View programs
               </a>
             </div>
 
-            <div className="mt-10 flex flex-wrap gap-6 text-xs text-white/35">
+            <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-xs text-white/35">
               <span className="inline-flex items-center gap-2">
-                <Activity size={14} />
+                <Activity size={13} />
                 Strength · Conditioning
               </span>
+
               <span className="inline-flex items-center gap-2">
-                <Clock size={14} />
+                <Clock3 size={13} />
                 6 AM–11 PM
               </span>
             </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9 }}
+            initial={{ opacity: 0, x: 20, scale: 0.98 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.1 }}
             className="relative"
           >
-            <div className="relative aspect-[0.88] overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#2a2a2a]">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_65%_25%,rgba(255,255,255,.23),transparent_22%),linear-gradient(145deg,#343434,#090909)]" />
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#191919] shadow-[0_35px_120px_rgba(0,0,0,0.35)]">
+              <Image
+                src="/projects/forge.png"
+                alt="FORGE fitness concept"
+                width={1536}
+                height={3072}
+                priority
+                className="h-auto w-full"
+              />
 
-              <div className="absolute left-8 top-8 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.25em] text-white/65 backdrop-blur-md">
-                FORGE / 01
-              </div>
-
-              <div className="absolute inset-x-8 bottom-8 rounded-3xl border border-white/10 bg-black/40 p-6 backdrop-blur-md">
-                <p className="text-xs uppercase tracking-[0.25em] text-white/40">
-                  Built for consistency
+              <div className="absolute inset-x-5 bottom-5 rounded-2xl border border-white/15 bg-black/45 p-5 backdrop-blur-md sm:inset-x-7 sm:bottom-7">
+                <p className="text-[10px] uppercase tracking-[0.28em] text-white/40">
+                  FORGE / 01
                 </p>
 
-                <p className="mt-3 text-3xl font-black uppercase leading-tight">
+                <p className="mt-2 text-2xl font-black uppercase leading-none sm:text-3xl">
                   Show up.
                   <br />
                   Put in the work.
                 </p>
               </div>
             </div>
-
-            <div className="absolute -bottom-5 -left-4 hidden rounded-2xl border border-white/10 bg-[#1a1a1a] p-4 shadow-2xl sm:block">
-              <p className="text-[10px] uppercase tracking-[0.25em] text-white/30">
-                Weekly focus
-              </p>
-              <p className="mt-1 text-xl font-semibold">Strength + Mobility</p>
-            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Training */}
+      {/* Philosophy */}
       <section id="training" className="border-y border-white/10 px-6 py-28">
-        <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.7fr_1.3fr]">
           <motion.div {...fadeUp}>
-            <p className="text-xs uppercase tracking-[0.35em] text-white/30">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-white/30">
               Training philosophy
             </p>
 
-            <h2 className="mt-5 text-5xl font-black uppercase leading-[0.9] tracking-[-0.045em] sm:text-6xl">
+            <h2 className="mt-5 text-5xl font-black uppercase leading-[0.9] tracking-[-0.055em] sm:text-6xl">
               No shortcuts.
               <br />
-              <span className="text-white/30">Just work.</span>
+              <span className="text-white/25">Just work.</span>
             </h2>
           </motion.div>
 
           <motion.div {...fadeUp}>
-            <p className="max-w-2xl text-lg leading-8 text-white/50">
-              FORGE combines structured programming, coaching and an
-              environment built to help members stay consistent over time.
+            <p className="max-w-2xl text-lg leading-8 text-white/45">
+              FORGE is designed around consistency. The experience helps
+              members understand what to do, why it matters and what comes
+              next.
             </p>
 
-            <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              {benefits.map((benefit) => (
+            <div className="mt-9 grid gap-4 sm:grid-cols-2">
+              {benefits.map((benefit, index) => (
                 <div
                   key={benefit}
                   className="rounded-3xl border border-white/10 bg-white/[0.03] p-6"
                 >
-                  <Check size={18} />
-                  <p className="mt-8 text-sm text-white/75">{benefit}</p>
+                  <Check size={17} />
+
+                  <p className="mt-8 text-sm text-white/65">
+                    {benefit}
+                  </p>
                 </div>
               ))}
             </div>
@@ -206,138 +217,114 @@ export default function ForgePage() {
 
       {/* Programs */}
       <section id="programs" className="px-6 py-28">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-7xl">
           <motion.div {...fadeUp}>
-            <p className="text-xs uppercase tracking-[0.35em] text-white/30">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-white/30">
               Programs
             </p>
 
-            <h2 className="mt-5 text-5xl font-black uppercase tracking-[-0.045em] sm:text-6xl">
+            <h2 className="mt-4 text-5xl font-black uppercase tracking-[-0.055em] sm:text-6xl">
               Train with purpose.
             </h2>
           </motion.div>
 
-          <div className="mt-14 divide-y divide-white/10 border-y border-white/10">
+          <div className="mt-12 divide-y divide-white/10 border-y border-white/10">
             {programs.map((program, index) => (
               <motion.div
                 key={program.name}
                 {...fadeUp}
-                transition={{ duration: 0.6, delay: index * 0.08 }}
-                className="grid gap-5 py-9 md:grid-cols-[0.6fr_1.4fr_auto] md:items-center"
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                className="grid gap-5 py-9 md:grid-cols-[80px_0.8fr_1.2fr_auto] md:items-center"
               >
-                <p className="text-3xl font-black uppercase tracking-tight">
-                  0{index + 1}
+                <span className="text-xs text-white/20">
+                  {program.number}
+                </span>
+
+                <h3 className="text-2xl font-black uppercase tracking-tight">
+                  {program.name}
+                </h3>
+
+                <p className="max-w-xl text-sm leading-6 text-white/40">
+                  {program.description}
                 </p>
 
-                <div>
-                  <h3 className="text-2xl font-semibold uppercase">
-                    {program.name}
-                  </h3>
-
-                  <p className="mt-2 max-w-xl text-sm leading-6 text-white/40">
-                    {program.detail}
-                  </p>
-                </div>
-
-                <ArrowUpRight size={19} className="text-white/40" />
+                <ArrowUpRight
+                  size={18}
+                  className="text-white/30"
+                />
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Visit */}
-      <section id="visit" className="border-t border-white/10 px-6 py-28">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
-          <motion.div {...fadeUp}>
-            <p className="text-xs uppercase tracking-[0.35em] text-white/30">
-              Visit FORGE
+      {/* Trust */}
+      <section className="px-6 pb-28">
+        <motion.div
+          {...fadeUp}
+          className="mx-auto grid max-w-7xl gap-5 md:grid-cols-3"
+        >
+          <div className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-7">
+            <ShieldCheck size={19} />
+            <p className="mt-8 text-xl font-semibold">Structured</p>
+            <p className="mt-3 text-sm leading-6 text-white/40">
+              A clear system designed to make consistency easier.
             </p>
+          </div>
 
-            <h2 className="mt-5 text-5xl font-black uppercase leading-[0.9] tracking-[-0.045em] sm:text-6xl">
-              Your next
-              <br />
-              session starts
-              <br />
-              here.
-            </h2>
-          </motion.div>
+          <div className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-7">
+            <Activity size={19} />
+            <p className="mt-8 text-xl font-semibold">Performance</p>
+            <p className="mt-3 text-sm leading-6 text-white/40">
+              Training built around measurable progress.
+            </p>
+          </div>
 
-          <motion.div {...fadeUp} className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
-              <MapPin size={18} />
-              <p className="mt-8 text-xs uppercase tracking-[0.25em] text-white/30">
-                Location
-              </p>
-              <p className="mt-2 text-lg">Nashik, Maharashtra</p>
-            </div>
-
-            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
-              <Clock size={18} />
-              <p className="mt-8 text-xs uppercase tracking-[0.25em] text-white/30">
-                Hours
-              </p>
-              <p className="mt-2 text-lg">6 AM–11 PM</p>
-            </div>
-
-            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
-              <Phone size={18} />
-              <p className="mt-8 text-xs uppercase tracking-[0.25em] text-white/30">
-                Phone
-              </p>
-              <p className="mt-2 text-lg">+91 00000 00000</p>
-            </div>
-
-            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
-              <Activity size={18} />
-              <p className="mt-8 text-xs uppercase tracking-[0.25em] text-white/30">
-                Membership
-              </p>
-              <p className="mt-2 text-lg">Starting soon</p>
-            </div>
-          </motion.div>
-        </div>
+          <div className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-7">
+            <Check size={19} />
+            <p className="mt-8 text-xl font-semibold">Consistency</p>
+            <p className="mt-3 text-sm leading-6 text-white/40">
+              The environment is built to keep people coming back.
+            </p>
+          </div>
+        </motion.div>
       </section>
 
       {/* Join */}
       <section id="join" className="px-6 pb-28">
         <motion.div
           {...fadeUp}
-          className="mx-auto max-w-6xl rounded-[2.5rem] bg-white px-7 py-16 text-[#111111] sm:px-12 sm:py-20"
+          className="mx-auto max-w-7xl rounded-[2rem] bg-white px-7 py-14 text-black sm:px-12 sm:py-20"
         >
-          <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div>
-              <p className="text-xs uppercase tracking-[0.35em] text-black/35">
-                Start at FORGE
+              <p className="text-[10px] uppercase tracking-[0.3em] text-black/35">
+                Project concept
               </p>
 
-              <h2 className="mt-5 max-w-2xl text-5xl font-black uppercase leading-[0.9] tracking-[-0.05em] sm:text-6xl">
+              <h2 className="mt-5 max-w-3xl text-5xl font-black uppercase leading-[0.9] tracking-[-0.055em] sm:text-6xl">
                 Build the version
                 <br />
-                of you that lasts.
+                that lasts.
               </h2>
             </div>
 
             <a
-              href="mailto:hello@forge.example"
-              className="inline-flex w-fit items-center gap-2 rounded-full bg-[#111111] px-6 py-3.5 text-sm font-medium text-white"
+              href="/#contact"
+              className="inline-flex w-fit items-center gap-2 rounded-full bg-black px-6 py-3.5 text-sm font-medium text-white"
             >
-              Request membership info
+              Build something similar
               <ArrowUpRight size={16} />
             </a>
           </div>
         </motion.div>
       </section>
 
-      {/* Footer */}
       <footer className="border-t border-white/10 px-6 py-8">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 text-xs text-white/30 sm:flex-row sm:items-center sm:justify-between">
-          <p>FORGE — DRONEX concept project</p>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 text-xs text-white/30">
+          <span>FORGE — DRONEX concept</span>
 
-          <a
-            href="/"
-            className="inline-flex items-center gap-1 text-white/60 hover:text-white"
-          >
+          <a href="/" className="inline-flex items-center gap-1 text-white/60">
             Back to DRONEX
             <ArrowUpRight size={13} />
           </a>
